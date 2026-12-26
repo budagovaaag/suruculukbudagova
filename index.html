@@ -6,150 +6,686 @@
   <title>Budaqova Gülüstan — Sürücülük Nəzəriyyə Dərsləri</title>
   <style>
     :root {
-      --bg: #f4f9ff;
-      --card: #ffffff;
+      --bg: #f4f8fd;
+      --surface: #ffffff;
       --text: #0f2942;
       --muted: #4b6581;
       --accent: #1d6fd6;
       --accent-dark: #1454a6;
-      --border: #d7e6f5;
+      --accent-soft: #e8f2fc;
+      --border: #d5e4f5;
+      --success: #16a34a;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.06);
+      --radius: 16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 32px 16px;
     }
-    .wrap {
-      max-width: 820px;
+
+    .container {
+      max-width: 1020px;
       margin: 0 auto;
+      padding: 0 18px;
     }
-    header {
-      background: var(--card);
+
+    /* Header / Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 650;
+      font-size: 15px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #edf5ff 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 20px;
-    }
-    h1 { font-size: 28px; margin-bottom: 8px; }
-    p.lead { color: var(--muted); font-size: 16px; }
-    .grid {
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
     }
-    .card {
-      background: var(--card);
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16.5px;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-stats {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .stat-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .stat-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .stat-item span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 26px;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
     }
-    .card h2 { font-size: 18px; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 14px; }
-    .btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      padding: 12px 16px;
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .feature-num {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
       border-radius: 10px;
-      border: 0;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--accent-dark); }
-    .btn-outline {
-      background: transparent;
+      background: var(--accent-soft);
       color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* Packages */
+    .package-card {
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .package-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .package-card.selected {
+      border: 2px solid var(--accent);
+      background: #f8fbff;
+    }
+
+    .pkg-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .pkg-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .pkg-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .selected-bar {
+      margin-top: 18px;
+      background: var(--surface);
       border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
     }
-    .btn-outline:hover {
-      background: #eaf3fd;
+
+    .selected-bar strong {
+      font-size: 17px;
+      color: var(--text);
     }
-    .panel {
-      background: var(--card);
+
+    .selected-bar span {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
-      display: none;
+      overflow: hidden;
     }
-    .panel.open { display: block; }
-    .packages {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 12px 0 16px;
-    }
-    .pkg-btn {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f8fbff;
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 18px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
       color: var(--text);
-      font-weight: 600;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .pkg-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      border-top: 1px solid #edf3fa;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+      padding-top: 14px;
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Contact / Footer */
+    .cta-box {
+      background: var(--text);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 36px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box h2 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      color: #cbd9e8;
+      font-size: 15px;
+      max-width: 520px;
+    }
+
+    footer {
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Budaqova Gülüstan</h1>
-      <p class="lead">Sürücülük nəzəriyyə dərsləri, qaydaların izahı və imtahana hazırlıq proqramları.</p>
-    </header>
 
-    <section class="grid">
-      <article class="card">
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">Budaqova <span>Gülüstan</span></a>
+      <nav class="nav-links">
+        <a href="#ustunlukler">Üstünlüklər</a>
+        <a href="#paketler">Paketlər</a>
+        <a href="#suallar">Suallar</a>
+        <a href="#elaqe">Əlaqə</a>
+      </nav>
+      <a class="btn btn-sm" href="https://wa.me/994557832262?text=Salam%2C%20s%C3%BCr%C3%BCc%C3%BCl%C3%BCk%20n%C9%99z%C9%99riyy%C9%99%20d%C9%99rsl%C9%99ri%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
         <div>
-          <h2>Nəzəriyyə Dərsləri</h2>
-          <p>Yol hərəkəti qaydaları, nişanlar və test izahları ilə sistemli hazırlıq.</p>
+          <div class="badge">Onlayn Sürücülük Nəzəriyyə Dərsləri</div>
+          <h1>Yol hərəkəti qaydalarını sıfırdan, aydın və sistemli öyrən</h1>
+          <p>
+            İmtahana hazırlıq müddətində qaydaları əzbərləmədən, məntiqlə və test izahları ilə mənimsə.
+            Sual-cavab, sınaq testləri və izahlı qeydlərlə nəzəri imtahana tam hazır ol.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="https://wa.me/994557832262?text=Salam%2C%20n%C9%99z%C9%99riyy%C9%99%20d%C9%99rsl%C9%99rin%C9%99%20yaz%C4%B1lmaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener">Müraciət et</a>
+            <a class="btn btn-outline" href="#paketler">Paketləri gör</a>
+          </div>
         </div>
-        <a class="btn" href="https://wa.me/994557832262?text=Salam%2C%20n%C9%99z%C9%99riyy%C9%99%20d%C9%99rsl%C9%99ri%20%C3%BC%C3%A7%C3%BCn%20m%C3%BCraci%C9%99t%20edir%C9%99m." target="_blank" rel="noopener">Müraciət et</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <h2>Hazırlıq Paketləri</h2>
-          <p>Özünüzə uyğun dərs və test paketini seçib birbaşa WhatsApp-da təsdiqləyin.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>100% Nəzəri</strong>
+            <span>Yol hərəkəti qaydaları, nişanlar və test izahları</span>
+          </div>
+          <div class="stat-item">
+            <strong>Onlayn Qrup</strong>
+            <span>İstənilən yerdən qoşulmaq və təkrar baxmaq imkanı</span>
+          </div>
+          <div class="stat-item">
+            <strong>055 783 22 62</strong>
+            <span>Birbaşa WhatsApp dəstək və qeydiyyat</span>
+          </div>
         </div>
-        <button class="btn btn-outline" type="button" onclick="togglePackages()">Paket seç</button>
-      </article>
-    </section>
-
-    <section id="packagePanel" class="panel">
-      <h2>Paket seçimi</h2>
-      <div class="packages">
-        <button class="pkg-btn active" type="button" onclick="selectPackage(this, 'Tam Nəzəriyyə Paketi')">Tam Nəzəriyyə Paketi</button>
-        <button class="pkg-btn" type="button" onclick="selectPackage(this, 'Sürətli İmtahan Hazırlığı')">Sürətli İmtahan Hazırlığı</button>
-        <button class="pkg-btn" type="button" onclick="selectPackage(this, 'Test və İzah Paketi')">Test və İzah Paketi</button>
       </div>
-      <a id="waPackageLink" class="btn" href="https://wa.me/994557832262?text=Salam%2C%20Tam%20N%C9%99z%C9%99riyy%C9%99%20Paketi%20il%C9%99%20maraqlan%C4%B1ram." target="_blank" rel="noopener">WhatsApp ilə davam et</a>
     </section>
-  </div>
+
+    <!-- Advantages -->
+    <section id="ustunlukler">
+      <div class="section-head">
+        <h2>Dərslər necə keçirilir?</h2>
+        <p>Qısa vaxtda effektiv nəticə üçün sadə və sistemli yanaşma.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="feature-num">01</div>
+            <h3>Qaydaların sadə izahı</h3>
+            <p>Mürəkkəb maddələri və yol nişanlarını gündəlik həyatdan nümunələrlə, başa düşülən dildə izah edirik.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="feature-num">02</div>
+            <h3>Test və situasiya təhlili</h3>
+            <p>İmtahanda tez-tez səhv edilən suallar və yolayrıcı situasiyaları bir-bir təhlil olunur.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="feature-num">03</div>
+            <h3>Mövzu sonu sınaqlar</h3>
+            <p>Hər mövzudan sonra bilikləri möhkəmləndirmək üçün xüsusi testlər və sınaqlar təqdim edilir.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="feature-num">04</div>
+            <h3>Daimi dəstək və sual-cavab</h3>
+            <p>Hazırlıq boyunca çətinlik çəkdiyin testləri göndərib aydın izahını ala bilərsən.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="paketler">
+      <div class="section-head">
+        <h2>Hazırlıq Paketləri</h2>
+        <p>Özünə uyğun paketə kliklə, sonra aşağıdakı düymə ilə birbaşa WhatsApp-da davam et.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card package-card selected" data-package="Tam Nəzəriyyə Paketi" onclick="selectPackage(this)">
+          <div>
+            <span class="pkg-tag">Ən çox seçilən</span>
+            <h3>Tam Nəzəriyyə Paketi</h3>
+            <p>Sıfırdan imtahana qədər bütün mövzular üzrə tam hazırlıq.</p>
+            <ul class="pkg-list">
+              <li>Bütün yol hərəkəti qaydalarının izahı</li>
+              <li>Nişanlar və nişanlanma xətləri</li>
+              <li>Mövzu sonu testlər və sınaqlar</li>
+              <li>Sual-cavab dəstəyi</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-sm">Bu paketi seç</button>
+        </div>
+
+        <div class="card package-card" data-package="Sürətli İmtahan Hazırlığı" onclick="selectPackage(this)">
+          <div>
+            <span class="pkg-tag">İntensiv</span>
+            <h3>Sürətli İmtahan Hazırlığı</h3>
+            <p>Qısa vaxtda imtahana girənlər üçün əsas mövzuların təkrarı.</p>
+            <ul class="pkg-list">
+              <li>Ən vacib və çətin mövzular</li>
+              <li>Tez-tez düşən imtahan sualları</li>
+              <li>Sürətli yolayrıcı təhlilləri</li>
+              <li>Qısa qeydlər və cədvəllər</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm">Bu paketi seç</button>
+        </div>
+
+        <div class="card package-card" data-package="Test və İzah Paketi" onclick="selectPackage(this)">
+          <div>
+            <span class="pkg-tag">Praktiki</span>
+            <h3>Test və İzah Paketi</h3>
+            <p>Mövzuları bilib yalnız testlərdə sürət yığmaq istəyənlər üçün.</p>
+            <ul class="pkg-list">
+              <li>Qarışıq sınaq testləri</li>
+              <li>Səhv edilən sualların video/yazılı izahı</li>
+              <li>Zamanla imtahan məşqi</li>
+              <li>Zəif mövzular üzrə yönləndirmə</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm">Bu paketi seç</button>
+        </div>
+      </div>
+
+      <div class="selected-bar">
+        <div>
+          <span>Seçilmiş paket:</span>
+          <strong id="selectedPkgName">Tam Nəzəriyyə Paketi</strong>
+        </div>
+        <a id="waPackageLink" class="btn" href="https://wa.me/994557832262?text=Salam%2C%20Tam%20N%C9%99z%C9%99riyy%C9%99%20Paketi%20il%C9%99%20maraqlan%C4%B1ram." target="_blank" rel="noopener">WhatsApp ilə təsdiqlə</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="suallar">
+      <div class="section-head">
+        <h2>Tez-tez verilən suallar</h2>
+        <p>Qeydiyyatdan əvvəl ən çox soruşulan məlumatlar.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)">
+            <span>Dərslər əyani yoxsa onlayn keçirilir?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            Dərslər yalnız onlayn formatda, nəzəri hazırlıq olaraq keçirilir. İstənilən yerdən telefon və ya kompüterlə qoşula bilərsən.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)">
+            <span>Sürücülük təlimi (sürmə dərsi) daxildirmi?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            Xeyr, bu proqram yalnız sürücülük vəsiqəsi üçün nəzəri imtahana hazırlıq (qaydalar, nişanlar və test izahları) dərslərini əhatə edir.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)">
+            <span>Necə qeydiyyatdan keçə bilərəm?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            Yuxarıdakı “Müraciət et” və ya “WhatsApp ilə təsdiqlə” düyməsinə basaraq birbaşa 055 783 22 62 nömrəsinə yaza bilərsən.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="elaqe">
+      <div class="cta-box">
+        <div>
+          <h2>Hazırlığa başlamağa hazırsan?</h2>
+          <p>Ətraflı məlumat, cədvəl və yeni qrup tarixləri üçün birbaşa WhatsApp-da əlaqə saxla.</p>
+        </div>
+        <a class="btn" href="https://wa.me/994557832262?text=Salam%2C%20yeni%20qrup%20v%C9%99%20c%C9%99dv%C9%99l%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener">055 783 22 62 — Yaz</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© 2026 <strong>Budaqova Gülüstan</strong> · Sürücülük Nəzəriyyə Dərsləri · Instagram: <a href="https://instagram.com/suruculukbudagova" target="_blank" rel="noopener">@suruculukbudagova</a></p>
+  </footer>
 
   <script>
-    function togglePackages() {
-      const panel = document.getElementById("packagePanel");
-      panel.classList.toggle("open");
-    }
-    function selectPackage(el, name) {
-      document.querySelectorAll(".pkg-btn").forEach(btn => btn.classList.remove("active"));
-      el.classList.add("active");
-      const msg = encodeURIComponent("Salam, " + name + " ilə maraqlanıram.");
+    function selectPackage(card) {
+      document.querySelectorAll(".package-card").forEach(item => {
+        item.classList.remove("selected");
+        const btn = item.querySelector("button");
+        btn.classList.add("btn-outline");
+      });
+
+      card.classList.add("selected");
+      const activeBtn = card.querySelector("button");
+      activeBtn.classList.remove("btn-outline");
+
+      const pkgName = card.getAttribute("data-package");
+      document.getElementById("selectedPkgName").textContent = pkgName;
+      const msg = encodeURIComponent("Salam, " + pkgName + " ilə maraqlanıram.");
       document.getElementById("waPackageLink").href = "https://wa.me/994557832262?text=" + msg;
+    }
+
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(el => {
+        el.classList.remove("open");
+        el.querySelector(".faq-icon").textContent = "+";
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        button.querySelector(".faq-icon").textContent = "−";
+      }
     }
   </script>
 </body>
